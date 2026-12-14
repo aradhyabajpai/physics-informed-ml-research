@@ -1,5 +1,4 @@
 
-
 # Input and target
 x = 0.5
 target = 1
