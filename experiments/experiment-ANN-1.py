@@ -1,51 +1,49 @@
 
-import torch
-import torch.nn as nn
-import torch.optim as optim
+import torch 
+import torch.nn as nn 
+import matplotlib.pyplot as plt
 
-torch.manual_seed(42)
 
-omega = 2.0
-epochs = 3000
-learning_rate = 0.01
+t_values = torch.linspace(0,10,200).reshape(-1,1)
 
-t = torch.linspace(0, 10, 200).reshape(-1, 1)
-x = torch.cos(omega * t)
+x_values = torch.cos(2*t_values)
 
-train_t = t[:160]
-train_x = x[:160]
-test_t = t[160:]
-test_x = x[160:]
+group_t = torch.split(t_values, 160)
+
+train_t = group_t[0]
+test_t = group_t[1]
+
+group_x = torch.split(x_values, 160)
+
+train_x = group_x[0]
+test_x = group_x[1]
 
 model = nn.Sequential(
-    nn.Linear(1, 16),
+    torch.nn.Linear(1,16),
     nn.Tanh(),
-    nn.Linear(16, 16),
+    nn.Linear(16,16),
     nn.Tanh(),
-    nn.Linear(16, 1)
+    nn.Linear(16,1)
 )
 
-criterion = nn.MSELoss()
-optimizer = optim.Adam(model.parameters(), lr=learning_rate)
+loss_fn = nn.MSELoss()
+optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)
+ 
+for epoch in range(3000):
+   predictions = model(train_t)
+   loss = loss_fn(predictions,train_x)
 
-loss_history = []
-for epoch in range(epochs):
-    predictions = model(train_t)
-    loss = criterion(predictions, train_x)
-    optimizer.zero_grad()
-    loss.backward()
-    optimizer.step()
-    loss_history.append(loss.item())
+   optimizer.zero_grad()
 
-model.eval()
-with torch.no_grad():
-    train_predictions = model(train_t)
-    test_predictions = model(test_t)
-    all_predictions = model(t)
+   loss.backward()
 
-train_mse = criterion(train_predictions, train_x).item()
-test_mse = criterion(test_predictions, test_x).item()
+   optimizer.step()
 
+train_loss = loss_fn(model(train_t), train_x)
+print("Training Loss:", train_loss.item())
+
+test_loss = loss_fn(model(test_t),test_x)
+print(f"Test Loss: {test_loss.item()}")
 print("ANN-01 RESULTS")
 print(f"Training MSE: {train_mse:.8f}")
 print(f"Testing MSE:  {test_mse:.8f}")
