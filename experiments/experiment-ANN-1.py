@@ -40,11 +40,18 @@ for epoch in range(3000):
    optimizer.step()
 
 train_loss = loss_fn(model(train_t), train_x)
-print("Training Loss:", train_loss.item())
 
 test_loss = loss_fn(model(test_t),test_x)
-print(f"Test Loss: {test_loss.item()}")
-print("ANN-01 RESULTS")
-print(f"Training MSE: {train_mse:.8f}")
-print(f"Testing MSE:  {test_mse:.8f}")
 
+labels = ["Training Loss", "Testing Loss"]
+loss_values = [train_loss.item(), test_loss.item()]
+
+plt.bar(labels, loss_values)
+plt.title("Training and Testing Loss")
+
+plt.yscale('log')
+
+plt.xlabel("Loss Type")
+plt.ylabel("Loss Value")
+
+plt.show()
