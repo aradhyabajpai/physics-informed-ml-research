@@ -1,13 +1,5 @@
 ANN-01: Baseline Harmonic Oscillator Learning
-
-Training a conventional ANN on generated harmonic oscillator data.
-- Learning displacement as a function of time.
-- Evaluating prediction accuracy.
-- Comparing predictions against the analytical solution.
-
-ANN-02: Generalisation Beyond Training Data
-
-Investigating how well the ANN predicts values it isnt't trained on.
-- Training on a selected range of time values.
-- Evaluating on unseen time values.
-- Examining prediction errors.
+. Training a model to increasingly be able to predict the analytical solution of cos(2t) without yet implementing PINN.
+. Trained the model on Test data.
+. A seemingly huge gap between the training and testing data MSE suggesting the model has gotten better at reproducing the results but is yet to understand the underlying physics.
+- link to code:
