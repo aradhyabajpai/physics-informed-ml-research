@@ -1,3 +1,5 @@
+# use to expeiment with various variables 
+
 import torch 
 import torch.nn as nn 
 import matplotlib.pyplot as plt
@@ -55,4 +57,4 @@ plt.title("Harmonic Oscillator: Model Prediction vs Actual Solution")
 
 plt.savefig("ANN_visualization.png")
 
-torch.save(model.state_dict(), "ann_parameters.pth")
+plt.show()
